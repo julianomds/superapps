@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Imagem de Influencer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c001f;
+            background-image: radial-gradient(at 0% 100%, #110038, transparent 50%), radial-gradient(at 100% 0%, #00021c, transparent 50%);
+            animation: gradient-animation 10s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%, 100% 50%; }
+            50% { background-position: 100% 50%, 0% 50%; }
+            100% { background-position: 0% 50%, 100% 50%; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #22003c;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+            max-width: 90%;
+            min-width: 300px;
+            text-align: center;
+        }
+        .spinner {
+            border: 4px solid #33005a;
+            border-top: 4px solid #d300e8;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#0c001f] flex items-center justify-center min-h-screen p-4 text-gray-100">
+
+    <div class="bg-[#1a002e] rounded-3xl shadow-2xl shadow-[#ff00a2]/30 w-full max-w-5xl p-10 space-y-10 border border-[#ff00a2] fade-in-up">
+        <h1 class="text-4xl font-bold text-center text-[#d300e8] tracking-wider uppercase drop-shadow-lg fade-in-up">Gerador de Conteúdo com IA</h1>
+        
+        <!-- Formulário de Opções -->
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="space-y-8 fade-in-up" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-semibold text-[#ff00a2] drop-shadow-md">1. Envie a Imagem do Produto</h2>
+                <div class="flex flex-col items-center justify-center border-2 border-dashed border-[#ff00a2]/50 rounded-2xl p-8 hover:border-[#d300e8] transition-colors duration-300 ease-in-out cursor-pointer relative overflow-hidden">
+                    <label for="product-image" class="w-full h-full flex flex-col items-center justify-center">
+                        <svg class="w-16 h-16 text-[#ff00a2]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <p class="mt-4 text-sm text-gray-400">Clique ou arraste para enviar sua imagem.</p>
+                    </label>
+                    <input type="file" id="product-image" accept="image/*" class="hidden">
+                    <img id="image-preview" src="#" alt="Pré-visualização da Imagem" class="mt-6 hidden max-w-full h-48 object-contain rounded-xl border border-[#4a007c]">
+                </div>
+
+                <h2 class="text-2xl font-semibold text-[#ff00a2] drop-shadow-md">2. Defina o Estilo do Influencer</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="gender" class="block text-sm font-medium text-gray-400">Gênero</label>
+                        <select id="gender" class="mt-2 block w-full rounded-lg bg-[#22003c] text-gray-100 border border-[#4a007c] shadow-sm focus:ring-[#d300e8] focus:border-[#d300e8] focus:outline-none transition-colors duration-300">
+                            <option value="male">Masculino</option>
+                            <option value="female">Feminino</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="ethnicity" class="block text-sm font-medium text-gray-400">Etnia</label>
+                        <select id="ethnicity" class="mt-2 block w-full rounded-lg bg-[#22003c] text-gray-100 border border-[#4a007c] shadow-sm focus:ring-[#d300e8] focus:border-[#d300e8] focus:outline-none transition-colors duration-300">
+                            <option value="Caucasian">Caucasiano</option>
+                            <option value="African-American">Afro-americano</option>
+                            <option value="East Asian">Asiático Oriental</option>
+                            <option value="Hispanic">Hispânico</option>
+                            <option value="South Asian">Sul-asiático</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="age-range" class="block text-sm font-medium text-gray-400">Faixa Etária</label>
+                        <select id="age-range" class="mt-2 block w-full rounded-lg bg-[#22003c] text-gray-100 border border-[#4a007c] shadow-sm focus:ring-[#d300e8] focus:border-[#d300e8] focus:outline-none transition-colors duration-300">
+                            <option value="young adult">Jovem Adulto (18-25)</option>
+                            <option value="adult">Adulto (26-40)</option>
+                            <option value="middle-aged">Meia-idade (41-60)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="style" class="block text-sm font-medium text-gray-400">Estilo</label>
+                        <select id="style" class="mt-2 block w-full rounded-lg bg-[#22003c] text-gray-100 border border-[#4a007c] shadow-sm focus:ring-[#d300e8] focus:border-[#d300e8] focus:outline-none transition-colors duration-300">
+                            <option value="fashionable">Fashion</option>
+                            <option value="casual">Casual</option>
+                            <option value="professional">Profissional</option>
+                            <option value="athletic">Atlético</option>
+                            <option value="vintage">Vintage</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generate-image-btn" class="w-full flex justify-center items-center px-8 py-4 text-base font-medium rounded-xl text-white bg-gradient-to-r from-[#d300e8] to-[#ff00a2] hover:from-[#ff00a2] hover:to-[#d300e8] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#1a002e] focus:ring-[#ff00a2] transition-colors duration-300 ease-in-out transform hover:scale-105">
+                    Gerar Imagem de Influencer
+                </button>
+            </div>
+
+            <!-- Área de Resultados -->
+            <div class="flex flex-col items-center justify-center space-y-6">
+                <h2 class="text-2xl font-semibold text-[#ff00a2] text-center drop-shadow-md fade-in-up" style="animation-delay: 0.4s;">3. Resultado Final</h2>
+                <div id="image-result" class="bg-[#22003c] rounded-3xl overflow-hidden shadow-lg border-2 border-[#ff00a2]/50 flex items-center justify-center w-full aspect-[9/16] relative transition-transform duration-300 hover:scale-105 ease-in-out fade-in-up" style="animation-delay: 0.6s;">
+                    <p class="text-gray-500 text-sm p-4 text-center">A imagem gerada aparecerá aqui. Formato 9:16.</p>
+                    <!-- Borda com brilho animado -->
+                    <div class="absolute inset-0 rounded-3xl border-2 border-transparent pointer-events-none animate-pulse-border"></div>
+                </div>
+                <button id="download-btn" class="w-full flex justify-center items-center px-8 py-4 text-base font-medium rounded-xl text-white bg-gradient-to-r from-[#00bfff] to-[#d300e8] hover:from-[#d300e8] hover:to-[#00bfff] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#1a002e] focus:ring-[#00bfff] transition-colors duration-300 ease-in-out transform hover:scale-105 hidden fade-in-up" style="animation-delay: 0.8s;">
+                    Baixar Imagem
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Loading/Mensagens -->
+    <div id="modal" class="modal">
+        <div id="modal-content" class="modal-content">
+            <div id="loading-spinner" class="spinner"></div>
+            <p id="modal-message" class="text-[#d300e8] text-lg font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const productImageInput = document.getElementById('product-image');
+            const imagePreview = document.getElementById('image-preview');
+            const generateBtn = document.getElementById('generate-image-btn');
+            const imageResult = document.getElementById('image-result');
+            const downloadBtn = document.getElementById('download-btn');
+            const modal = document.getElementById('modal');
+            const modalMessage = document.getElementById('modal-message');
+            const loadingSpinner = document.getElementById('loading-spinner');
+
+            // API config
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;
+
+            // Helper function to show the modal
+            const showModal = (message, showSpinner = true) => {
+                modalMessage.textContent = message;
+                loadingSpinner.style.display = showSpinner ? 'block' : 'none';
+                modal.style.display = 'flex';
+            };
+
+            // Helper function to hide the modal
+            const hideModal = () => {
+                modal.style.display = 'none';
+            };
+
+            // Display image preview on file selection
+            productImageInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imagePreview.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    imagePreview.classList.add('hidden');
+                }
+            });
+
+            // Generate image on button click
+            generateBtn.addEventListener('click', async () => {
+                const productImageFile = productImageInput.files[0];
+                if (!productImageFile) {
+                    showModal("Por favor, envie uma imagem de produto primeiro.", false);
+                    setTimeout(hideModal, 2000);
+                    return;
+                }
+
+                showModal("Gerando imagem do influencer, por favor aguarde...", true);
+                downloadBtn.classList.add('hidden'); // Hide download button while generating
+
+                // Get selected options
+                const gender = document.getElementById('gender').value;
+                const style = document.getElementById('style').value;
+                const ageRange = document.getElementById('age-range').value;
+                const ethnicity = document.getElementById('ethnicity').value;
+
+                // Read file as base64
+                const reader = new FileReader();
+                reader.onload = async () => {
+                    const base64Data = reader.result.split(',')[1];
+                    const mimeType = productImageFile.type;
+                    const promptText = `Crie uma foto de um influencer ${gender}, de ${ageRange}, de etnia ${ethnicity}, em um estilo ${style}, segurando este produto. A foto deve ser de alta qualidade, realista e no formato de retrato 9:16. O fundo da imagem deve ser um cenário realista, como um estúdio de fotografia, uma cafeteria, ou um ambiente de cidade, sem elementos futuristas ou com cores vibrantes que não sejam naturais.`;
+
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{
+                                    parts: [
+                                        { text: promptText },
+                                        { inlineData: { mimeType, data: base64Data } }
+                                    ]
+                                }],
+                                generationConfig: {
+                                    responseModalities: ['TEXT', 'IMAGE']
+                                }
+                            })
+                        });
+
+                        if (!response.ok) {
+                            const errorText = await response.text();
+                            throw new Error(`Erro da API: ${response.status} - ${errorText}`);
+                        }
+
+                        const result = await response.json();
+                        const base64Image = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+
+                        if (base64Image) {
+                            imageResult.innerHTML = `<img src="data:image/jpeg;base64,${base64Image}" alt="Imagem Gerada pela IA" class="w-full h-full object-cover rounded-3xl">`;
+                            downloadBtn.classList.remove('hidden'); // Show download button
+                            hideModal();
+                        } else {
+                            throw new Error("Não foi possível gerar a imagem. Tente novamente.");
+                        }
+
+                    } catch (error) {
+                        console.error("Erro na geração da imagem:", error);
+                        showModal(`Erro: ${error.message}`, false);
+                    }
+                };
+                reader.readAsDataURL(productImageFile);
+            });
+
+            // Download image on button click
+            downloadBtn.addEventListener('click', () => {
+                const imageUrl = imageResult.querySelector('img').src;
+                if (imageUrl) {
+                    const link = document.createElement('a');
+                    link.href = imageUrl;
+                    link.download = 'influencer-image.jpg';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    showModal("Nenhuma imagem para baixar.", false);
+                    setTimeout(hideModal, 2000);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
